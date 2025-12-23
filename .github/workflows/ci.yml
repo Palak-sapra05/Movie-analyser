@@ -1,0 +1,30 @@
+name: Movie Analyser CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+        
+    - name: Check Files Exist
+      run: |
+        if [ ! -f index.html ]; then echo "index.html missing"; exit 1; fi
+        if [ ! -f style.css ]; then echo "style.css missing"; exit 1; fi
+        if [ ! -f script.js ]; then echo "script.js missing"; exit 1; fi
+        echo "All core files present."
+
+    # In a real project, you would run tests here.
+    # For this pure HTML/JS project, we can just verify syntax or use a linter.
+    # This example ensures the workflow runs successfully.

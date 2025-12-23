@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineLytics | Premium Movie Analysis</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CineLytics</h1>
+            <p class="subtitle">Interactive Movie Performance Dashboard</p>
+        </header>
+
+        <section class="controls" id="genreControls">
+            <button class="btn active" data-genre="action">Action</button>
+            <button class="btn" data-genre="comedy">Comedy</button>
+            <button class="btn" data-genre="drama">Drama</button>
+            <button class="btn" data-genre="scifi">Sci-Fi</button>
+        </section>
+
+        <main class="dashboard">
+            <!-- Box Office Chart -->
+            <article class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Box Office Revenue (Millions)</h2>
+                    <span class="card-icon">💰</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </article>
+
+            <!-- Ratings Chart -->
+            <article class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Audience Ratings</h2>
+                    <span class="card-icon">⭐</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="ratingsChart"></canvas>
+                </div>
+            </article>
+
+            <!-- Trends Chart -->
+            <article class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Viewer Trends (2024)</h2>
+                    <span class="card-icon">📈</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="trendsChart"></canvas>
+                </div>
+            </article>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
